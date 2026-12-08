@@ -64,6 +64,21 @@ public class DataCenterAssemble extends TeaModel {
      */
     public String regionId;
 
+    /**
+     * 数据中心类型。
+     * 可能的值：<br/>ZENLAYER：Zenlayer 数据中心。
+     * <br/>EXTENDED：扩展数据中心。
+     * <br/>PARTNER：合作伙伴数据中心。
+     * <br/>THIRD_PARTY：其它第三方数据中心。
+     */
+    public String dcType;
+
+    /**
+     * 数据中心所属合作伙伴。
+     * Zenlayer 数据中心为 Zenlayer。
+     */
+    public String partner;
+
     public String getDcId() {
         return this.dcId;
     }
@@ -150,6 +165,22 @@ public class DataCenterAssemble extends TeaModel {
 
     public void setRegionId(String regionId) {
         this.regionId = regionId;
+    }
+
+    public String getDcType() {
+        return this.dcType;
+    }
+
+    public void setDcType(String dcType) {
+        this.dcType = dcType;
+    }
+
+    public String getPartner() {
+        return this.partner;
+    }
+
+    public void setPartner(String partner) {
+        this.partner = partner;
     }
 
 }

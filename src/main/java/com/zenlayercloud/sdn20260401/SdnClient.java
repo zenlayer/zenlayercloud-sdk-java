@@ -634,6 +634,18 @@ public class SdnClient extends AbstractClient {
     }
 
         /**
+         * 查询合作对接点候选与推荐。
+         */
+    public DescribePartnerDcNniCandidatesResponse describePartnerDcNniCandidates(DescribePartnerDcNniCandidatesRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "DescribePartnerDcNniCandidates",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new DescribePartnerDcNniCandidatesResponse());
+    }
+
+        /**
          * 查询可用端口。
          */
     public DescribeCloudRouterAvailablePortsResponse describeCloudRouterAvailablePorts(DescribeCloudRouterAvailablePortsRequest request) {
@@ -919,6 +931,102 @@ public class SdnClient extends AbstractClient {
             new RuntimeOptions()
         );
         return TeaModel.toModel(rsp, new DescribeInternetsResponse());
+    }
+
+        /**
+         * 添加已有数据中心端口到 LAG。
+         */
+    public AddLagMemberResponse addLagMember(AddLagMemberRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "AddLagMember",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new AddLagMemberResponse());
+    }
+
+        /**
+         * 移除 LAG 的成员端口，移除后的端口保留为普通数据中心端口。
+         */
+    public RemoveLagMemberResponse removeLagMember(RemoveLagMemberRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "RemoveLagMember",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new RemoveLagMemberResponse());
+    }
+
+        /**
+         * 删除 LAG，唯一的成员端口保留为普通数据中心端口。
+         */
+    public DeleteLagResponse deleteLag(DeleteLagRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "DeleteLag",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new DeleteLagResponse());
+    }
+
+        /**
+         * 查询 LAG 的聚合流量及各成员端口的流量占比。
+         */
+    public DescribeLagTrafficResponse describeLagTraffic(DescribeLagTrafficRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "DescribeLagTraffic",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new DescribeLagTrafficResponse());
+    }
+
+        /**
+         * 查询 LAG 列表及其成员端口。
+         */
+    public DescribeLagsResponse describeLags(DescribeLagsRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "DescribeLags",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new DescribeLagsResponse());
+    }
+
+        /**
+         * 使用已有数据中心端口创建 LAG，该端口作为 LAG 的首个成员。
+         */
+    public CreateLagResponse createLag(CreateLagRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "CreateLag",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new CreateLagResponse());
+    }
+
+        /**
+         * 修改 LAG 名称。
+         */
+    public ModifyLagAttributeResponse modifyLagAttribute(ModifyLagAttributeRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "ModifyLagAttribute",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new ModifyLagAttributeResponse());
+    }
+
+        /**
+         * 查询可用于创建 LAG 或可加入指定 LAG 的数据中心端口。
+         */
+    public DescribeLagAvailablePortsResponse describeLagAvailablePorts(DescribeLagAvailablePortsRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "DescribeLagAvailablePorts",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new DescribeLagAvailablePortsResponse());
     }
 
 }

@@ -42,6 +42,11 @@ public class DescribeCidrsRequest extends TeaModel {
     public Integer asn;
 
     /**
+     * 根据是否为Anycast IP进行过滤。
+     */
+    public Boolean anycast;
+
+    /**
      * 根据资源组ID进行过滤。
      */
     public String resourceGroupId;
@@ -114,6 +119,14 @@ public class DescribeCidrsRequest extends TeaModel {
 
     public void setAsn(Integer asn) {
         this.asn = asn;
+    }
+
+    public Boolean getAnycast() {
+        return this.anycast;
+    }
+
+    public void setAnycast(Boolean anycast) {
+        this.anycast = anycast;
     }
 
     public String getResourceGroupId() {

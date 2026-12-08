@@ -82,6 +82,12 @@ public class EipInfo extends TeaModel {
     public String cidrId;
 
     /**
+     * 是否为Anycast IP。
+     * 取所属CIDR地址段的标记，不来自CIDR的EIP为false。
+     */
+    public Boolean anycast;
+
+    /**
      * EIP关联的网卡ID。
      * 该字段已废弃，请使用`associatedId`字段。
      */
@@ -292,6 +298,14 @@ public class EipInfo extends TeaModel {
 
     public void setCidrId(String cidrId) {
         this.cidrId = cidrId;
+    }
+
+    public Boolean getAnycast() {
+        return this.anycast;
+    }
+
+    public void setAnycast(Boolean anycast) {
+        this.anycast = anycast;
     }
 
     @Deprecated

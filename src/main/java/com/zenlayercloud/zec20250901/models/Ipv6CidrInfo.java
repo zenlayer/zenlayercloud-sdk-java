@@ -96,6 +96,17 @@ public class Ipv6CidrInfo extends TeaModel {
     public Integer asn;
 
     /**
+     * 是否为Anycast IP。
+     */
+    public Boolean anycast;
+
+    /**
+     * 地址块在所在地域的宣告状态。
+     * 仅当CIDR来源为BYOIP且已创建成功时存在，创建中或创建失败时不返回。
+     */
+    public String advertiseStatus;
+
+    /**
      * 该CIDR地址段关联的标签。
      */
     public Tags tags;
@@ -231,6 +242,22 @@ public class Ipv6CidrInfo extends TeaModel {
 
     public void setAsn(Integer asn) {
         this.asn = asn;
+    }
+
+    public Boolean getAnycast() {
+        return this.anycast;
+    }
+
+    public void setAnycast(Boolean anycast) {
+        this.anycast = anycast;
+    }
+
+    public String getAdvertiseStatus() {
+        return this.advertiseStatus;
+    }
+
+    public void setAdvertiseStatus(String advertiseStatus) {
+        this.advertiseStatus = advertiseStatus;
     }
 
     public Tags getTags() {

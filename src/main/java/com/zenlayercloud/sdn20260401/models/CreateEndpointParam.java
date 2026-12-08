@@ -60,6 +60,12 @@ public class CreateEndpointParam extends TeaModel {
      */
     public String endpointName;
 
+    /**
+     * 合作对接点。
+     * 连接点为合作伙伴数据中心端口时使用。
+     */
+    public PartnerDcNni partnerDcNni;
+
     public String getPortId() {
         return this.portId;
     }
@@ -130,6 +136,14 @@ public class CreateEndpointParam extends TeaModel {
 
     public void setEndpointName(String endpointName) {
         this.endpointName = endpointName;
+    }
+
+    public PartnerDcNni getPartnerDcNni() {
+        return this.partnerDcNni;
+    }
+
+    public void setPartnerDcNni(PartnerDcNni partnerDcNni) {
+        this.partnerDcNni = partnerDcNni;
     }
 
 }

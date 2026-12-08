@@ -40,6 +40,13 @@ public class ByoipCreateItem extends TeaModel {
      */
     public Integer subnetMaskLength;
 
+    /**
+     * 是否以Anycast IP方式宣告。
+     * 开启后同一地址段可在多个区域分别宣告。
+     * 默认为false。
+     */
+    public Boolean anycast;
+
     public String getCidrBlock() {
         return this.cidrBlock;
     }
@@ -78,6 +85,14 @@ public class ByoipCreateItem extends TeaModel {
 
     public void setSubnetMaskLength(Integer subnetMaskLength) {
         this.subnetMaskLength = subnetMaskLength;
+    }
+
+    public Boolean getAnycast() {
+        return this.anycast;
+    }
+
+    public void setAnycast(Boolean anycast) {
+        this.anycast = anycast;
     }
 
 }

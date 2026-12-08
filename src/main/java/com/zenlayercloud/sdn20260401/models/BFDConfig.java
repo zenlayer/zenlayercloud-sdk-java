@@ -18,7 +18,7 @@ public class BFDConfig extends TeaModel {
 
     /**
      * 接收间隔。
-     * 单位：ms
+     * 单位：ms。
      * 取值范围：100～6000。
      */
     public Integer bfdRxInterval;

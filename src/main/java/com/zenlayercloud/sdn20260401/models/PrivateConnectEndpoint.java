@@ -57,6 +57,12 @@ public class PrivateConnectEndpoint extends TeaModel {
      */
     public String sharedChannelId;
 
+    /**
+     * 合作对接信息。
+     * 仅连接点为合作伙伴数据中心端口时返回。
+     */
+    public PartnerDcNniInfo partnerDcNni;
+
     public String getEndpointId() {
         return this.endpointId;
     }
@@ -127,6 +133,14 @@ public class PrivateConnectEndpoint extends TeaModel {
 
     public void setSharedChannelId(String sharedChannelId) {
         this.sharedChannelId = sharedChannelId;
+    }
+
+    public PartnerDcNniInfo getPartnerDcNni() {
+        return this.partnerDcNni;
+    }
+
+    public void setPartnerDcNni(PartnerDcNniInfo partnerDcNni) {
+        this.partnerDcNni = partnerDcNni;
     }
 
 }

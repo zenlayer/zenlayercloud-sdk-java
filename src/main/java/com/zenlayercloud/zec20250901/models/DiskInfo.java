@@ -52,6 +52,12 @@ public class DiskInfo extends TeaModel {
     public String localDiskCategory;
 
     /**
+     * 本地盘的灾难处理策略。
+     * 仅本地盘（`diskType`为`LOCAL`）返回。
+     */
+    public String hostFailurePolicy;
+
+    /**
      * 云盘的大小。
      * 单位：GiB。
      */
@@ -185,6 +191,14 @@ public class DiskInfo extends TeaModel {
 
     public void setLocalDiskCategory(String localDiskCategory) {
         this.localDiskCategory = localDiskCategory;
+    }
+
+    public String getHostFailurePolicy() {
+        return this.hostFailurePolicy;
+    }
+
+    public void setHostFailurePolicy(String hostFailurePolicy) {
+        this.hostFailurePolicy = hostFailurePolicy;
     }
 
     public Integer getDiskSize() {

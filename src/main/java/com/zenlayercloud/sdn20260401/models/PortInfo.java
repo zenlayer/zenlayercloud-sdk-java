@@ -30,6 +30,12 @@ public class PortInfo extends TeaModel {
     public String portType;
 
     /**
+     * 数据中心端口模式。
+     * LAG 表示该记录是一个 LAG，其 `portId` 即 LAG ID，可直接用于创建业务。
+     */
+    public String portMode;
+
+    /**
      * 数据中心ID。
      */
     public String dcId;
@@ -108,6 +114,12 @@ public class PortInfo extends TeaModel {
      */
     public LagInfo lag;
 
+    /**
+     * 合作伙伴数据中心端口的交付与计费信息。
+     * 仅端口位于合作伙伴数据中心时返回。
+     */
+    public PartnerDcPortInfo partnerDc;
+
     public String getPortId() {
         return this.portId;
     }
@@ -138,6 +150,14 @@ public class PortInfo extends TeaModel {
 
     public void setPortType(String portType) {
         this.portType = portType;
+    }
+
+    public String getPortMode() {
+        return this.portMode;
+    }
+
+    public void setPortMode(String portMode) {
+        this.portMode = portMode;
     }
 
     public String getDcId() {
@@ -258,6 +278,14 @@ public class PortInfo extends TeaModel {
 
     public void setLag(LagInfo lag) {
         this.lag = lag;
+    }
+
+    public PartnerDcPortInfo getPartnerDc() {
+        return this.partnerDc;
+    }
+
+    public void setPartnerDc(PartnerDcPortInfo partnerDc) {
+        this.partnerDc = partnerDc;
     }
 
 }

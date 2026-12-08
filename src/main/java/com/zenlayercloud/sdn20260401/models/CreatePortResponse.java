@@ -24,6 +24,12 @@ public class CreatePortResponse extends TeaModel {
      */
     public String portId;
 
+    /**
+     * 新建的 LAG ID。
+     * 仅传入 `lagName` 时返回。
+     */
+    public String lagId;
+
     public String getRequestId() {
         return this.requestId;
     }
@@ -46,6 +52,14 @@ public class CreatePortResponse extends TeaModel {
 
     public void setPortId(String portId) {
         this.portId = portId;
+    }
+
+    public String getLagId() {
+        return this.lagId;
+    }
+
+    public void setLagId(String lagId) {
+        this.lagId = lagId;
     }
 
 }

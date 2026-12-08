@@ -29,6 +29,7 @@ public class InternetBgpConfig extends TeaModel {
 
     /**
      * 加密认证秘钥。
+     * 长度 8–64。
      */
     public String password;
 

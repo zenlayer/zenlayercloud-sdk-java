@@ -24,6 +24,7 @@ public class ListenerBackendHealth extends TeaModel {
     /**
      * 实例ID。
      * 可通过调用 **zec:DescribeInstances** 从返回的instanceId字段获取。
+     * 后端为其他账号的实例时为空，此时通过`nicId`识别。
      */
     public String instanceId;
 
@@ -32,6 +33,12 @@ public class ListenerBackendHealth extends TeaModel {
      * 负载均衡实例的`ipStackType`为`IPv6`时，返回的是该实例网卡上的IPv6地址。
      */
     public String privateIpAddress;
+
+    /**
+     * 后端IP所在网卡的ID。
+     * 仅当后端为其他账号的实例时返回，可通过调用 **zec:DescribeNetworkInterfaces** 查询该网卡。
+     */
+    public String nicId;
 
     /**
      * 后端服务修改后的转发权重。
@@ -99,6 +106,14 @@ public class ListenerBackendHealth extends TeaModel {
 
     public void setPrivateIpAddress(String privateIpAddress) {
         this.privateIpAddress = privateIpAddress;
+    }
+
+    public String getNicId() {
+        return this.nicId;
+    }
+
+    public void setNicId(String nicId) {
+        this.nicId = nicId;
     }
 
     public Integer getWeight() {

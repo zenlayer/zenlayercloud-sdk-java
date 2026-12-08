@@ -466,6 +466,18 @@ public class ZecClient extends AbstractClient {
     }
 
         /**
+         * 通过镜像文件下载链接导入自定义镜像，导入完成后自动分发到指定节点。
+         */
+    public ImportImageResponse importImage(ImportImageRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "ImportImage",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new ImportImageResponse());
+    }
+
+        /**
          * 查询支持售卖云硬盘的节点列表。
          */
     public DescribeDiskRegionsResponse describeDiskRegions(DescribeDiskRegionsRequest request) {
@@ -1219,6 +1231,54 @@ public class ZecClient extends AbstractClient {
             new RuntimeOptions()
         );
         return TeaModel.toModel(rsp, new DescribeByoipRegionAvailabilityResponse());
+    }
+
+        /**
+         * 撤销BYOIP IPv4 CIDR地址块在所在地域的宣告。
+         */
+    public WithdrawCidrAdvertisementResponse withdrawCidrAdvertisement(WithdrawCidrAdvertisementRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "WithdrawCidrAdvertisement",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new WithdrawCidrAdvertisementResponse());
+    }
+
+        /**
+         * 恢复BYOIP IPv4 CIDR地址块在所在地域的宣告。
+         */
+    public ResumeCidrAdvertisementResponse resumeCidrAdvertisement(ResumeCidrAdvertisementRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "ResumeCidrAdvertisement",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new ResumeCidrAdvertisementResponse());
+    }
+
+        /**
+         * 撤销BYOIP IPv6 CIDR地址块在所在地域的宣告。
+         */
+    public WithdrawIpv6CidrAdvertisementResponse withdrawIpv6CidrAdvertisement(WithdrawIpv6CidrAdvertisementRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "WithdrawIpv6CidrAdvertisement",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new WithdrawIpv6CidrAdvertisementResponse());
+    }
+
+        /**
+         * 恢复BYOIP IPv6 CIDR地址块在所在地域的宣告。
+         */
+    public ResumeIpv6CidrAdvertisementResponse resumeIpv6CidrAdvertisement(ResumeIpv6CidrAdvertisementRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "ResumeIpv6CidrAdvertisement",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new ResumeIpv6CidrAdvertisementResponse());
     }
 
         /**

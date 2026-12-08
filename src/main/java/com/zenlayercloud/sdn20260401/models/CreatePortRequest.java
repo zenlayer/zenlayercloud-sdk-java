@@ -36,6 +36,7 @@ public class CreatePortRequest extends TeaModel {
     /**
      * 商业实体名称。
      * 用于 LOA 抬头。
+     * 合作伙伴数据中心的 LOA 由合作伙伴出具，此字段不生效。
      */
     public String businessEntityName;
 
@@ -49,6 +50,12 @@ public class CreatePortRequest extends TeaModel {
      * 注意：关联`标签键`不能重复。
      */
     public TagAssociation tags;
+
+    /**
+     * 新建 LAG 的名称。
+     * 传入后新建一个 LAG，新端口作为其首个成员。
+     */
+    public String lagName;
 
     public String getDcId() {
         return this.dcId;
@@ -104,6 +111,14 @@ public class CreatePortRequest extends TeaModel {
 
     public void setTags(TagAssociation tags) {
         this.tags = tags;
+    }
+
+    public String getLagName() {
+        return this.lagName;
+    }
+
+    public void setLagName(String lagName) {
+        this.lagName = lagName;
     }
 
 }

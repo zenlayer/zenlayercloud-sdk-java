@@ -40,6 +40,14 @@ public class LocalDisk extends TeaModel {
      */
     public String diskCategory;
 
+    /**
+     * 本地盘的灾难处理策略，即宿主机发生灾难时本地盘数据与实例的处理方式。
+     * 该参数仅用于 **CreateZecInstances** 的入参。
+     * 同一实例的所有本地盘必须取相同的值。
+     * 默认值：`DISCARD_DATA_AND_RECOVER`。
+     */
+    public String hostFailurePolicy;
+
     public String getDiskId() {
         return this.diskId;
     }
@@ -78,6 +86,14 @@ public class LocalDisk extends TeaModel {
 
     public void setDiskCategory(String diskCategory) {
         this.diskCategory = diskCategory;
+    }
+
+    public String getHostFailurePolicy() {
+        return this.hostFailurePolicy;
+    }
+
+    public void setHostFailurePolicy(String hostFailurePolicy) {
+        this.hostFailurePolicy = hostFailurePolicy;
     }
 
 }

@@ -87,6 +87,11 @@ public class DescribeEipsRequest extends TeaModel {
     public List<String> cidrIds;
 
     /**
+     * 按照EIP是否为Anycast IP过滤。
+     */
+    public Boolean anycast;
+
+    /**
      * 按照EIP所属的资源组ID过滤。
      */
     public String resourceGroupId;
@@ -224,6 +229,14 @@ public class DescribeEipsRequest extends TeaModel {
 
     public void setCidrIds(List<String> cidrIds) {
         this.cidrIds = cidrIds;
+    }
+
+    public Boolean getAnycast() {
+        return this.anycast;
+    }
+
+    public void setAnycast(Boolean anycast) {
+        this.anycast = anycast;
     }
 
     public String getResourceGroupId() {

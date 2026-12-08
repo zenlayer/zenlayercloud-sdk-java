@@ -53,7 +53,7 @@ public class DdosFingerprintRule extends TeaModel {
 
     /**
      * 检测载荷。
-     * 不含0x的16进制 小写 补足2位。
+     * 不含0x的16进制 小写 补足2位；填 * 表示匹配任意载荷。
      */
     public String matchBytes;
 
@@ -61,6 +61,12 @@ public class DdosFingerprintRule extends TeaModel {
      * 设置指纹匹配后的动作。
      */
     public String action;
+
+    /**
+     * 指纹规则优先级。
+     * 取值范围：0~65535，值越小优先级越高。
+     */
+    public Integer priority;
 
     public String getProtocol() {
         return this.protocol;
@@ -140,6 +146,14 @@ public class DdosFingerprintRule extends TeaModel {
 
     public void setAction(String action) {
         this.action = action;
+    }
+
+    public Integer getPriority() {
+        return this.priority;
+    }
+
+    public void setPriority(Integer priority) {
+        this.priority = priority;
     }
 
 }

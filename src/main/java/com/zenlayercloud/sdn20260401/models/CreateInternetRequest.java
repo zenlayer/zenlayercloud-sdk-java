@@ -12,6 +12,7 @@ public class CreateInternetRequest extends TeaModel {
 
     /**
      * Internet名称。
+     * 长度不超过 128 个字符。
      */
     public String internetName;
 

@@ -11,14 +11,17 @@ public class InstanceOptions extends TeaModel {
 
     /**
      * 是否启用嵌套虚拟化。
-     * 如果要开启嵌套虚拟化，需要联系Support开通，否则设置无效。
+     * 该功能已下线。
      */
+    @Deprecated
     public Boolean nestedVirtualization;
 
+    @Deprecated
     public Boolean getNestedVirtualization() {
         return this.nestedVirtualization;
     }
 
+    @Deprecated
     public void setNestedVirtualization(Boolean nestedVirtualization) {
         this.nestedVirtualization = nestedVirtualization;
     }
