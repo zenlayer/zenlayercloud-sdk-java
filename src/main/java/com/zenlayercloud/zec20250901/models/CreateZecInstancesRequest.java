@@ -195,6 +195,7 @@ public class CreateZecInstancesRequest extends TeaModel {
     /**
      * 公网IPv4/IPv6加入的共享带宽包ID。
      * 当网络计费方式是共享带宽包计费(`BandwidthCluster`)时需要指定。
+     * 新建公网IPv4时，须为本账号下的共享带宽包，且其城市与线路须与实例所在节点及公网IPv4的线路类型(`networkLineType`)一致。
      */
     public String clusterId;
 
@@ -232,6 +233,13 @@ public class CreateZecInstancesRequest extends TeaModel {
      * 实例选项配置。
      */
     public InstanceOptions instanceOptions;
+
+    /**
+     * 是否只预检本次请求。
+     * 为`true`时只做受理校验（规格、镜像、子网余量、磁盘、配额、带宽、共享带宽包、库存等），不创建实例、不产生订单；校验不通过时返回对应错误码，通过时`orderNumber`为空、`instanceIdSet`与`instances`为空列表。
+     * 库存在预检之后仍可能被占用，实际创建时仍可能因库存不足失败。
+     */
+    public Boolean dryRun;
 
     public String getZoneId() {
         return this.zoneId;
@@ -497,6 +505,14 @@ public class CreateZecInstancesRequest extends TeaModel {
 
     public void setInstanceOptions(InstanceOptions instanceOptions) {
         this.instanceOptions = instanceOptions;
+    }
+
+    public Boolean getDryRun() {
+        return this.dryRun;
+    }
+
+    public void setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
     }
 
 }

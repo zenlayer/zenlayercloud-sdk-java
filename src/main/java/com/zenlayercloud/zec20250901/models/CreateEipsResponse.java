@@ -17,11 +17,13 @@ public class CreateEipsResponse extends TeaModel {
 
     /**
      * 创建的弹性公网IP ID列表。
+     * `dryRun`为`true`时为空列表。
      */
     public List<String> eipIds;
 
     /**
      * 本次创建的订单编号。
+     * `dryRun`为`true`时为空。
      */
     public String orderNumber;
 
