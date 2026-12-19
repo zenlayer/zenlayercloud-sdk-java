@@ -64,6 +64,12 @@ public class SubnetCreateItem extends TeaModel {
      */
     public Integer ipv6MaskLength;
 
+    /**
+     * 创建子网时关联的标签。
+     * 注意：·关联`标签键`不能重复。
+     */
+    public TagAssociation tags;
+
     public String getName() {
         return this.name;
     }
@@ -126,6 +132,14 @@ public class SubnetCreateItem extends TeaModel {
 
     public void setIpv6MaskLength(Integer ipv6MaskLength) {
         this.ipv6MaskLength = ipv6MaskLength;
+    }
+
+    public TagAssociation getTags() {
+        return this.tags;
+    }
+
+    public void setTags(TagAssociation tags) {
+        this.tags = tags;
     }
 
 }

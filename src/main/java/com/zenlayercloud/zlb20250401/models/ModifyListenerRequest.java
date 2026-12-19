@@ -71,6 +71,14 @@ public class ModifyListenerRequest extends TeaModel {
     public Integer idleTimeout;
 
     /**
+     * 连接排空时长，单位秒。
+     * 移除后端服务器时，已建立的连接会在该时长内继续转发。
+     * 不传表示不修改；传0表示关闭连接排空。
+     * 与`algoOpts`（调度算法高级选项）互斥：修改后该监听器开启了`algoOpts`时只能为0，不传则自动置为0；本次关闭`algoOpts`且不传时，自动恢复为默认值120。
+     */
+    public Integer drainTimeout;
+
+    /**
      * 调度算法高级选项。
      * 仅当工作模式（`kind`）为`DR`且调度算法（`scheduler`）为`mh`时可设置。
      * 不传表示不修改该字段；传`None`表示显式清空已开启的选项。
@@ -157,6 +165,14 @@ public class ModifyListenerRequest extends TeaModel {
 
     public void setIdleTimeout(Integer idleTimeout) {
         this.idleTimeout = idleTimeout;
+    }
+
+    public Integer getDrainTimeout() {
+        return this.drainTimeout;
+    }
+
+    public void setDrainTimeout(Integer drainTimeout) {
+        this.drainTimeout = drainTimeout;
     }
 
     public String getAlgoOpts() {

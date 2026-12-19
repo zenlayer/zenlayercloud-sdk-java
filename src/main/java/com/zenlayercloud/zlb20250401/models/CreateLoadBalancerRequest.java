@@ -144,6 +144,14 @@ public class CreateLoadBalancerRequest extends TeaModel {
     public String securityGroupId;
 
     /**
+     * 用于保证请求幂等性的字符串。
+     * 由客户端生成，同一个账号下的不同请求不能重复。
+     * 5分钟内使用同一个`clientToken`重复调用时，不会重复创建，直接返回首次调用的结果（即使其余参数不同）。
+     * `dryRun`为`true`的预检请求不受此参数影响。
+     */
+    public String clientToken;
+
+    /**
      * 是否只预检本次请求。
      * 为`true`时只做受理校验（子网、安全组、配额、内网VIP余量、带宽、共享带宽包、新建公网IP的库存等），不创建负载均衡、不产生订单；校验不通过时返回对应错误码，通过时`orderNumber`为空、`loadBalancerIds`为空列表。
      * 库存在预检之后仍可能被占用，实际创建时仍可能因库存不足失败。
@@ -302,6 +310,14 @@ public class CreateLoadBalancerRequest extends TeaModel {
 
     public void setSecurityGroupId(String securityGroupId) {
         this.securityGroupId = securityGroupId;
+    }
+
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
+    public void setClientToken(String clientToken) {
+        this.clientToken = clientToken;
     }
 
     public Boolean getDryRun() {

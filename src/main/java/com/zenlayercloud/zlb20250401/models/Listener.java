@@ -85,6 +85,13 @@ public class Listener extends TeaModel {
      */
     public Integer idleTimeout;
 
+    /**
+     * 连接排空时长，单位秒。
+     * `0`表示关闭连接排空。
+     * 该监听器开启`algoOpts`时恒为0。
+     */
+    public Integer drainTimeout;
+
     public String getListenerId() {
         return this.listenerId;
     }
@@ -187,6 +194,14 @@ public class Listener extends TeaModel {
 
     public void setIdleTimeout(Integer idleTimeout) {
         this.idleTimeout = idleTimeout;
+    }
+
+    public Integer getDrainTimeout() {
+        return this.drainTimeout;
+    }
+
+    public void setDrainTimeout(Integer drainTimeout) {
+        this.drainTimeout = drainTimeout;
     }
 
 }

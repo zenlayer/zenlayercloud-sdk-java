@@ -58,6 +58,12 @@ public class CreateCrossRegionBandwidthRequest extends TeaModel {
      */
     public Integer bandwidthCap;
 
+    /**
+     * 创建VPC跨区域带宽时关联的标签。
+     * 注意：·关联`标签键`不能重复。
+     */
+    public TagAssociation tags;
+
     public String getVpcId() {
         return this.vpcId;
     }
@@ -120,6 +126,14 @@ public class CreateCrossRegionBandwidthRequest extends TeaModel {
 
     public void setBandwidthCap(Integer bandwidthCap) {
         this.bandwidthCap = bandwidthCap;
+    }
+
+    public TagAssociation getTags() {
+        return this.tags;
+    }
+
+    public void setTags(TagAssociation tags) {
+        this.tags = tags;
     }
 
 }

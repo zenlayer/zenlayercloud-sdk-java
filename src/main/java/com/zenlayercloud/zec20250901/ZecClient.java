@@ -370,6 +370,18 @@ public class ZecClient extends AbstractClient {
     }
 
         /**
+         * 查询实例规格最多可绑定的网卡数量，以及每块网卡最多可分配的内网 IPv4 地址数量。
+         */
+    public DescribeInstanceTypeNetworkLimitsResponse describeInstanceTypeNetworkLimits(DescribeInstanceTypeNetworkLimitsRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "DescribeInstanceTypeNetworkLimits",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new DescribeInstanceTypeNetworkLimitsResponse());
+    }
+
+        /**
          * 查询某节点支持的镜像列表。
          */
     public DescribeImagesResponse describeImages(DescribeImagesRequest request) {

@@ -12,13 +12,13 @@ public class BackendServer extends TeaModel {
     /**
      * 实例ID。
      * 如果是zec实例作为后端服务器，可通过调用 **zec:DescribeInstances** 从返回的instanceId字段获取。
-     * 解绑时，对于存在实例ID的，该字段必传。
+     * 可不传；不传时按`privateIpAddress`定位（注册时自动查找该IP所属的实例）。
      */
     public String instanceId;
 
     /**
      * 实例上绑定网卡的私网IP地址。
-     * 负载均衡实例的`ipStackType`为`IPv6`时，此处填该实例网卡上的IPv6地址（公网或内网均可），且必须同时指定`instanceId`，不支持只填IP地址。
+     * 负载均衡实例的`ipStackType`为`IPv6`时，此处填该实例网卡上的IPv6地址（公网或内网均可），可不指定`instanceId`，此时自动查找该IP所属的实例，查不到时报错。
      * 同一实例的多个IP可分别作为后端服务器；同一IP在一个监听器下只能注册一次。
      */
     public String privateIpAddress;

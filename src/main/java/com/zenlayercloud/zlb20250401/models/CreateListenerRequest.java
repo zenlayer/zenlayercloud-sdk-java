@@ -68,6 +68,14 @@ public class CreateListenerRequest extends TeaModel {
     public Integer idleTimeout;
 
     /**
+     * 连接排空时长，单位秒。
+     * 移除后端服务器时，已建立的连接会在该时长内继续转发。
+     * 传0表示关闭连接排空；不传时默认为120。
+     * 与`algoOpts`（调度算法高级选项）互斥：设置了`algoOpts`时只能为0，不传时默认为0。
+     */
+    public Integer drainTimeout;
+
+    /**
      * 调度算法高级选项。
      * 仅当工作模式（`kind`）为`DR`且调度算法（`scheduler`）为`mh`时可设置，其它组合传入将报错。
      * 创建时传`None`等价于不设置该字段。
@@ -82,6 +90,13 @@ public class CreateListenerRequest extends TeaModel {
      * 仅当负载均衡实例的`ipStackType`为`IPv4`、监听协议为`TCP`且工作模式（`kind`）为`FNAT`或`DNAT`时可开启，其它组合传`2`将报错。
      */
     public Integer proxyProtocol;
+
+    /**
+     * 用于保证请求幂等性的字符串。
+     * 由客户端生成，同一个账号下的不同请求不能重复。
+     * 5分钟内使用同一个`clientToken`重复调用时，不会重复创建，直接返回首次调用的结果（即使其余参数不同）。
+     */
+    public String clientToken;
 
     public String getLoadBalancerId() {
         return this.loadBalancerId;
@@ -155,6 +170,14 @@ public class CreateListenerRequest extends TeaModel {
         this.idleTimeout = idleTimeout;
     }
 
+    public Integer getDrainTimeout() {
+        return this.drainTimeout;
+    }
+
+    public void setDrainTimeout(Integer drainTimeout) {
+        this.drainTimeout = drainTimeout;
+    }
+
     public String getAlgoOpts() {
         return this.algoOpts;
     }
@@ -169,6 +192,14 @@ public class CreateListenerRequest extends TeaModel {
 
     public void setProxyProtocol(Integer proxyProtocol) {
         this.proxyProtocol = proxyProtocol;
+    }
+
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
+    public void setClientToken(String clientToken) {
+        this.clientToken = clientToken;
     }
 
 }

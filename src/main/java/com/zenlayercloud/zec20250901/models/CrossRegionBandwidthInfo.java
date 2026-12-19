@@ -76,6 +76,11 @@ public class CrossRegionBandwidthInfo extends TeaModel {
      */
     public String resourceGroupName;
 
+    /**
+     * VPC跨区域带宽关联的标签。
+     */
+    public Tags tags;
+
     public String getCrossRegionBandwidthId() {
         return this.crossRegionBandwidthId;
     }
@@ -178,6 +183,14 @@ public class CrossRegionBandwidthInfo extends TeaModel {
 
     public void setResourceGroupName(String resourceGroupName) {
         this.resourceGroupName = resourceGroupName;
+    }
+
+    public Tags getTags() {
+        return this.tags;
+    }
+
+    public void setTags(Tags tags) {
+        this.tags = tags;
     }
 
 }

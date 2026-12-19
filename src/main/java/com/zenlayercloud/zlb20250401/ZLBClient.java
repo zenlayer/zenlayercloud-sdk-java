@@ -238,6 +238,18 @@ public class ZLBClient extends AbstractClient {
     }
 
         /**
+         * 删除指定负载均衡实例下的一个或多个监听器。
+         */
+    public DeleteListenersResponse deleteListeners(DeleteListenersRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "DeleteListeners",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new DeleteListenersResponse());
+    }
+
+        /**
          * 查询负载均衡实例已绑定的后端服务及其转发配置。
          */
     public DescribeBackendsResponse describeBackends(DescribeBackendsRequest request) {

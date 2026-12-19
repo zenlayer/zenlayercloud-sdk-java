@@ -29,7 +29,7 @@ public class ImportImageRequest extends TeaModel {
     public String regionId;
 
     /**
-     * 镜像的操作系统，例如 Ubuntu、CentOS、Other Linux。
+     * 镜像的操作系统，例如 Ubuntu、CentOS、Other Linux、Windows。
      * 仅用于控制台展示镜像名称，不影响导入。
      */
     public String osDistro;

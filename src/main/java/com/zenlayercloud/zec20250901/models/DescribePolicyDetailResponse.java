@@ -81,6 +81,11 @@ public class DescribePolicyDetailResponse extends TeaModel {
      */
     public List<DdosFingerprintRule> fingerPrintRules;
 
+    /**
+     * 防护策略关联的标签。
+     */
+    public Tags tags;
+
     public String getRequestId() {
         return this.requestId;
     }
@@ -191,6 +196,14 @@ public class DescribePolicyDetailResponse extends TeaModel {
 
     public void setFingerPrintRules(List<DdosFingerprintRule> fingerPrintRules) {
         this.fingerPrintRules = fingerPrintRules;
+    }
+
+    public Tags getTags() {
+        return this.tags;
+    }
+
+    public void setTags(Tags tags) {
+        this.tags = tags;
     }
 
 }

@@ -22,6 +22,13 @@ public class CreateByoipRequest extends TeaModel {
     public Long asn;
 
     /**
+     * 可用区 ID。
+     * 与 `publicVirtualInterfaceId` 至少传一个。
+     * 只传 `zoneId` 时，自动加入该可用区下已有的公网VLAN；该可用区没有公网VLAN时自动创建。
+     */
+    public String zoneId;
+
+    /**
      * 公网VLAN 唯一标识。
      */
     public String publicVirtualInterfaceId;
@@ -54,6 +61,14 @@ public class CreateByoipRequest extends TeaModel {
 
     public void setAsn(Long asn) {
         this.asn = asn;
+    }
+
+    public String getZoneId() {
+        return this.zoneId;
+    }
+
+    public void setZoneId(String zoneId) {
+        this.zoneId = zoneId;
     }
 
     public String getPublicVirtualInterfaceId() {

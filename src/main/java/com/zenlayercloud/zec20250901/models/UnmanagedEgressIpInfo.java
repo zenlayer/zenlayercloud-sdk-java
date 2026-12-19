@@ -60,6 +60,11 @@ public class UnmanagedEgressIpInfo extends TeaModel {
      */
     public String createTime;
 
+    /**
+     * 非托管出口IP关联的标签。
+     */
+    public Tags tags;
+
     public String getUnmanagedEgressIpId() {
         return this.unmanagedEgressIpId;
     }
@@ -138,6 +143,14 @@ public class UnmanagedEgressIpInfo extends TeaModel {
 
     public void setCreateTime(String createTime) {
         this.createTime = createTime;
+    }
+
+    public Tags getTags() {
+        return this.tags;
+    }
+
+    public void setTags(Tags tags) {
+        this.tags = tags;
     }
 
 }

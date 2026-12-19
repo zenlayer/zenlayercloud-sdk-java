@@ -104,6 +104,11 @@ public class SubnetInfo extends TeaModel {
      */
     public List<SubnetIpv6CidrBlockInfo> ipv6CidrBlocks;
 
+    /**
+     * 子网关联的标签。
+     */
+    public Tags tags;
+
     public String getSubnetId() {
         return this.subnetId;
     }
@@ -246,6 +251,14 @@ public class SubnetInfo extends TeaModel {
 
     public void setIpv6CidrBlocks(List<SubnetIpv6CidrBlockInfo> ipv6CidrBlocks) {
         this.ipv6CidrBlocks = ipv6CidrBlocks;
+    }
+
+    public Tags getTags() {
+        return this.tags;
+    }
+
+    public void setTags(Tags tags) {
+        this.tags = tags;
     }
 
 }
