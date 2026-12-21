@@ -16,7 +16,7 @@ public class DescribeAddonRequest extends TeaModel {
     public String addonName;
 
     /**
-     * 组件版本。
+     * 组件版本，取值同 **DescribeAddons** 返回的version。
      * 不传时查询可用的最新版本。
      * 查询已安装组件可升级到的版本时，传入已安装的版本。
      */

@@ -21,8 +21,8 @@ public class NodePoolKubeletConfig extends TeaModel {
     public String topologyManagerPolicy;
 
     /**
-     * 单节点最大 Pod 数，1-1000。
-     * 修改它不会改变分配的 IP 数量，过大可能让非 hostNetwork 的 Pod 分不到 IP。
+     * 单节点最大 Pod 数。
+     * 不填时按节点规格取上限：该规格单节点可分配的 Pod 地址数，加上每个节点都有、使用节点网络的系统 Pod 数；填写时不能超过该上限，修改只对之后新建的节点生效。
      */
     public Integer maxPods;
 

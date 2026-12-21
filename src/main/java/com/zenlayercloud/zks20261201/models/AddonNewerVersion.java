@@ -11,6 +11,7 @@ public class AddonNewerVersion extends TeaModel {
 
     /**
      * 组件版本。
+     * 只列出高于查询版本的组件版本。
      */
     public String version;
 

@@ -33,7 +33,7 @@ public class ClusterAddonInfo extends TeaModel {
     public String componentType;
 
     /**
-     * 组件版本。
+     * 组件版本，与集群中组件主镜像的版本一致。
      */
     public String version;
 
@@ -45,14 +45,9 @@ public class ClusterAddonInfo extends TeaModel {
 
     /**
      * 操作状态，表示平台正在对组件做什么。
+     * 组件不提供健康状态。
      */
     public String operationState;
-
-    /**
-     * 健康状态。
-     * operationState为ACTIVE时返回，其他状态下为null；暂时无法获取时为UNKNOWN。
-     */
-    public String healthPhase;
 
     /**
      * 最近一次安装时指定的组件配置，JSON字符串。
@@ -114,14 +109,6 @@ public class ClusterAddonInfo extends TeaModel {
 
     public void setOperationState(String operationState) {
         this.operationState = operationState;
-    }
-
-    public String getHealthPhase() {
-        return this.healthPhase;
-    }
-
-    public void setHealthPhase(String healthPhase) {
-        this.healthPhase = healthPhase;
     }
 
     public String getConfig() {

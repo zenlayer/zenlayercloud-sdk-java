@@ -16,8 +16,8 @@ public class UpgradeAddonConfig extends TeaModel {
     public String addonName;
 
     /**
-     * 目标版本。
-     * 可通过调用 **DescribeAddon** 获取可升级到的版本；也可以指定比当前版本旧的版本。
+     * 目标组件版本。
+     * 可通过调用 **DescribeAddon** 获取可升级到的版本；也可以指定比当前版本旧的版本，不能与当前版本相同。
      */
     public String nextVersion;
 

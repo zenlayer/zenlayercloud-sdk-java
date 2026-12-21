@@ -16,7 +16,7 @@ public class InstallAddonConfig extends TeaModel {
     public String addonName;
 
     /**
-     * 组件版本。
+     * 组件版本，取值同 **DescribeAddon** 返回的version。
      * 不传时使用 **DescribeAddons** 返回的版本（与集群Kubernetes版本兼容的最新版本）。
      */
     public String version;

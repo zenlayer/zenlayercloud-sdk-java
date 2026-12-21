@@ -298,6 +298,18 @@ public class ZksClient extends AbstractClient {
     }
 
         /**
+         * 查询单节点可分配的 Pod 地址数满足要求、可用于创建节点池的实例规格，及每个规格的最大 Pod 数上限。
+         */
+    public DescribeNodePoolInstanceTypesResponse describeNodePoolInstanceTypes(DescribeNodePoolInstanceTypesRequest request) {
+        Map<String, ?> rsp = super.callApi(
+            request,
+            "DescribeNodePoolInstanceTypes",
+            new RuntimeOptions()
+        );
+        return TeaModel.toModel(rsp, new DescribeNodePoolInstanceTypesResponse());
+    }
+
+        /**
          * 为当前用户获取访问集群的 kubeconfig。
          */
     public DescribeClusterUserKubeconfigResponse describeClusterUserKubeconfig(DescribeClusterUserKubeconfigRequest request) {

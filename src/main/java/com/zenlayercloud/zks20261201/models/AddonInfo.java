@@ -54,15 +54,10 @@ public class AddonInfo extends TeaModel {
     public List<String> dependencies;
 
     /**
-     * 组件版本。
+     * 组件版本，与集群中组件主镜像的版本一致。
      * 为与查询条件中的Kubernetes版本兼容的最新版本，安装时不指定版本即使用该版本。
      */
     public String version;
-
-    /**
-     * 组件内上游程序的版本。
-     */
-    public String appVersion;
 
     /**
      * 组件配置的JSON Schema（draft-07）。
@@ -151,14 +146,6 @@ public class AddonInfo extends TeaModel {
 
     public void setVersion(String version) {
         this.version = version;
-    }
-
-    public String getAppVersion() {
-        return this.appVersion;
-    }
-
-    public void setAppVersion(String appVersion) {
-        this.appVersion = appVersion;
     }
 
     public String getConfigSchema() {

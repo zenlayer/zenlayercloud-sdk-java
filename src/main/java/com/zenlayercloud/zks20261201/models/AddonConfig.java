@@ -15,7 +15,7 @@ public class AddonConfig extends TeaModel {
     public String addonName;
 
     /**
-     * 组件版本。
+     * 组件版本，取值同 **DescribeAddon** 返回的version。
      * 不传时使用该节点的推荐版本。
      */
     public String version;
